@@ -13,6 +13,9 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 3
+    # The generator rewrites the whole provider: taken by hand with a regeneration, not by Dependabot.
+    ignore:
+      - dependency-name: github.com/terraprovider/tf-msadmin
     groups:
       go:
         applies-to: version-updates
