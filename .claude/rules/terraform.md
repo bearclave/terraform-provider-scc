@@ -42,7 +42,7 @@ sits beside it (`layout.yaml`). The source of a module is
 | 1 | the platform the module manages (its provider), never a domain (`security/`, `monitoring/`) |
 | 2 | one folder per module, flat |
 | Name | the provider's resource type in kebab-case without the provider prefix (`azurerm_key_vault` -> `key-vault`); singular for one instance, plural when the module takes a map (`policy-assignments`, `teams`) |
-| `_common/` | under the platform of the provider it uses (`entra/_common/principals`); only code that two or more modules call, by relative path from any platform (a platform's `_common/` may call another's); no README per block, always `tests/` |
+| `_common/` | under the platform of the provider it uses (`azure/_common/principals`); only code that two or more modules call, by relative path from any platform (a platform's `_common/` may call another's); no README per block, always `tests/` |
 
 - A module without a consumer is deleted in the next major release; a module
   for what [m365.md](https://github.com/bearclave/governance/blob/main/standards/code/m365.md#in-code-and-out-of-code) keeps out of code is not
@@ -113,7 +113,7 @@ always calls a public module.
 
 The module resolves what a unit must not write: the IDs of built-in roles and
 policy definitions by name, the client ID of an own application by display
-name, groups by name (`entra/_common/principals`), the ABAC condition from role
+name, groups by name (`azure/_common/principals`), the ABAC condition from role
 and principal names. It enforces the security baseline a unit cannot switch
 off. A value that differs between environments is an input the unit takes
 from the context.
@@ -125,7 +125,7 @@ from the context.
 - Collections as `map(object)` keyed by a stable name, iterated with
   `for_each`; `count` only for a condition.
 - Principals and groups are looked up only through
-  `entra/_common/principals`: a field that takes only groups takes the bare
+  `azure/_common/principals`: a field that takes only groups takes the bare
   name, a mixed field `group:`, `sp:`, `user:` (`user:` only in group
   membership); `id:` only for one the same change creates.
 - `lifecycle.ignore_changes` only with a one-line comment at the lifecycle
