@@ -1,12 +1,13 @@
 # Managed by bearclave/governance (tools/sync.py) - do not edit here.
 # The pull request check of the organisation standards: title, branch,
 # description, labels, assignee, root layout. Reports as "pr / check",
-# required on the default branch (main; staging in an application).
+# required on the default branch (main; staging in an application, dev in
+# an application of the group soctrine; no pull request goes into preprod).
 name: pr
 
 on:
   pull_request:
-    branches: [main, staging]
+    branches: [main, staging, dev]
     types: [opened, edited, reopened, synchronize, ready_for_review]
 
 permissions:
